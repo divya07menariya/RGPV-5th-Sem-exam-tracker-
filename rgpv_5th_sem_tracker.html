@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RGPV 5th Sem IT — Exam Survival Tracker</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --card: #ffffff;
+      --os: #e8f5e9; --os-border: #66bb6a;
+      --cn: #e3f2fd; --cn-border: #42a5f5;
+      --toc: #f3e5f5; --toc-border: #ab47bc;
+      --ai: #fff3e0; --ai-border: #ffa726;
+      --text: #2c3e50;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+    }
+    .container { max-width: 1100px; margin: auto; }
+    header {
+      background: linear-gradient(135deg, #fdfcfb, #e2d1c3);
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .os { background: var(--os); border-left: 6px solid var(--os-border); }
+    .cn { background: var(--cn); border-left: 6px solid var(--cn-border); }
+    .toc { background: var(--toc); border-left: 6px solid var(--toc-border); }
+    .ai { background: var(--ai); border-left: 6px solid var(--ai-border); }
+    ul { list-style: none; padding-left: 0; }
+    li { margin: 8px 0; display: flex; align-items: center; gap: 8px; }
+    input[type="checkbox"] { transform: scale(1.2); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎓 RGPV B.Tech IT 5th Sem — Exam Survival Tracker</h1>
+      <p>Pastel Color-Coded Syllabus Checklist & Exam Countdown (LocalStorage Auto-Save)</p>
+    </header>
+    <div class="grid" id="subjects"></div>
+  </div>
+  <script>
+    const syllabus = [
+      { id: "os", name: "Operating System (IT-501)", cls: "os", date: "2026-12-16", topics: ["Unit 1: OS Structures & System Calls", "Unit 2: CPU Scheduling & Threads", "Unit 3: Semaphores & Deadlocks", "Unit 4: Paging & Virtual Memory", "Unit 5: Disk Scheduling & File Systems"] },
+      { id: "cn", name: "Computer Network (IT-502)", cls: "cn", date: "2026-12-19", topics: ["Unit 1: OSI & TCP/IP Models", "Unit 2: Framing, CRC & MAC Protocols", "Unit 3: IPv4 Subnetting & Routing", "Unit 4: TCP Congestion Control", "Unit 5: DNS, HTTP & SMTP"] },
+      { id: "toc", name: "Theory of Computation (IT-503)", cls: "toc", date: "2026-12-23", topics: ["Unit 1: DFA, NFA & Minimization", "Unit 2: Regular Expressions & Pumping Lemma", "Unit 3: CFG, CNF & GNF", "Unit 4: Pushdown Automata (PDA)", "Unit 5: Turing Machines & Decidability"] },
+      { id: "ai", name: "Artificial Intelligence (IT-504)", cls: "ai", date: "2026-12-27", topics: ["Unit 1: Intelligent Agents & PEAS", "Unit 2: A* Search & Alpha-Beta Pruning", "Unit 3: FOPL & Knowledge Representation", "Unit 4: Bayesian Networks & Fuzzy Logic", "Unit 5: Planning & ML Basics"] }
+    ];
+    const saved = JSON.parse(localStorage.getItem("rgpv_tracker") || "{}");
+    const container = document.getElementById("subjects");
+    syllabus.forEach(s => {
+      const days = Math.ceil((new Date(s.date) - new Date()) / (1000 * 60 * 60 * 24));
+      const div = document.createElement("div");
+      div.className = `card ${s.cls}`;
+      div.innerHTML = `<h3>${s.name}</h3><p><strong>Exam:</strong> ${s.date} (${days} days left)</p><ul>` +
+        s.topics.map((t, idx) => {
+          const key = `${s.id}_${idx}`;
+          return `<li><input type="checkbox" id="${key}" ${saved[key] ? "checked" : ""} onchange="toggle('${key}')"><label for="${key}">${t}</label></li>`;
+        }).join("") + `</ul>`;
+      container.appendChild(div);
+    });
+    function toggle(key) {
+      saved[key] = document.getElementById(key).checked;
+      localStorage.setItem("rgpv_tracker", JSON.stringify(saved));
+    }
+  </script>
+</body>
+</html>
