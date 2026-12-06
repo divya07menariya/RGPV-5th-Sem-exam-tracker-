@@ -17,54 +17,111 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# --- CUSTOM PASTEL STYLING (Notion-style) ---
+# --- HIGH-CONTRAST DARK STYLING ---
 st.markdown("""
 <style>
+    :root {
+        color-scheme: dark;
+    }
     html, body, [class*="css"] {
         font-family: 'Inter', 'Segoe UI', sans-serif;
-        color: #29364b;
+        color: #edf2fa;
     }
-    .stApp {
-        background: #f7f8fa;
+    .stApp, [data-testid="stAppViewContainer"] {
+        background: #0b1220;
+        color: #edf2fa;
     }
     [data-testid="stSidebar"] {
-        background: #f0f2f5;
-        border-right: 1px solid #e6e9ef;
+        background: #111b2c;
+        border-right: 1px solid #283750;
+    }
+    [data-testid="stHeader"] {
+        background: rgba(11, 18, 32, 0.94);
     }
     .main-header {
-        background: linear-gradient(120deg, #ffffff 0%, #f0f4fb 100%);
+        background: linear-gradient(120deg, #16243a 0%, #1b2d49 100%);
         padding: 1.6rem 2rem;
         border-radius: 18px;
         margin-bottom: 1.5rem;
-        border: 1px solid #e7ebf2;
-        box-shadow: 0 8px 26px rgba(37, 53, 78, 0.045);
+        border: 1px solid #344966;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+    }
+    .main-header h1 {
+        color: #f8fafc !important;
+    }
+    .main-header p {
+        color: #c1ccdc !important;
     }
     .subject-card {
         padding: 1.2rem;
         border-radius: 16px;
         margin-bottom: 1rem;
-        border: 1px solid rgba(30, 45, 70, 0.08);
+        border: 1px solid #35445c;
     }
-    .os-card { background-color: #e8f5e9; border-left: 6px solid #66bb6a; }
-    .cn-card { background-color: #e3f2fd; border-left: 6px solid #42a5f5; }
-    .toc-card { background-color: #f3e5f5; border-left: 6px solid #ab47bc; }
-    .ai-card { background-color: #fff3e0; border-left: 6px solid #ffa726; }
+    .os-card { background-color: #142a23; border-left: 6px solid #49c98b; }
+    .cn-card { background-color: #14263d; border-left: 6px solid #59aaff; }
+    .toc-card { background-color: #261e38; border-left: 6px solid #bd8cff; }
+    .ai-card { background-color: #302619; border-left: 6px solid #ffbd59; }
     .countdown-box {
-        background-color: #fafafa;
-        border: 1px solid #e0e0e0;
+        background-color: #131f32;
+        border: 1px solid #35445c;
         border-radius: 12px;
         padding: 1rem;
         text-align: center;
     }
     div[data-testid="stMetric"] {
-        background: #ffffff;
-        border: 1px solid #e8ebf1;
+        background: #131f32;
+        border: 1px solid #2b3b54;
         padding: 0.9rem 1rem;
         border-radius: 14px;
-        box-shadow: 0 3px 12px rgba(37, 53, 78, 0.035);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
     }
-    div[data-testid="stTabs"] button {
+    div[data-testid="stMetricLabel"],
+    div[data-testid="stMetricValue"],
+    div[data-testid="stMetricDelta"] {
+        color: #edf2fa !important;
+    }
+    [data-testid="stCaptionContainer"] {
+        color: #b6c3d6 !important;
+    }
+    [data-testid="stExpander"] {
+        background: #111d30;
+        border: 1px solid #2b3b54;
+        border-radius: 12px;
+    }
+    .stButton > button {
+        color: #edf2fa;
+        background: #1a2940;
+        border: 1px solid #40536f;
+        border-radius: 10px;
+    }
+    .stButton > button:hover {
+        color: #ffffff;
+        background: #243855;
+        border-color: #79b8ff;
+    }
+    [data-baseweb="input"] > div,
+    [data-baseweb="textarea"] > div,
+    [data-baseweb="select"] > div {
+        background: #17243a;
+        border-color: #465a76;
+    }
+    input, textarea {
+        color: #f3f6fc !important;
+    }
+    [data-testid="stTabs"] button {
+        color: #b9c6d9;
         border-radius: 10px 10px 0 0;
+    }
+    [data-testid="stTabs"] button[aria-selected="true"] {
+        color: #ffffff;
+        background: #1a2940;
+    }
+    a {
+        color: #83c2ff !important;
+    }
+    hr {
+        border-color: #2b3b54;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -267,8 +324,8 @@ st.session_state.setdefault(
 # --- HEADER ---
 st.markdown("""
 <div class="main-header">
-    <h1 style="margin:0; color:#2c3e50;">🎓 Your RGPV Study Space</h1>
-    <p style="margin:0.3rem 0 0 0; color:#5d6d7e;">A calm home for your syllabus, exam calendar, revision plan, videos, and PYQs.</p>
+    <h1 style="margin:0; color:#f8fafc;">🎓 Your RGPV Study Space</h1>
+    <p style="margin:0.3rem 0 0 0; color:#c1ccdc;">A calm home for your syllabus, exam calendar, revision plan, videos, and PYQs.</p>
 </div>
 """, unsafe_allow_html=True)
 
