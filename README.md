@@ -30,7 +30,7 @@ RGPV_5th_Sem_Exam_Tracker/
 4. Open the local URL printed by Streamlit in your browser.
 
 ## ✨ Features
-- **Four original subjects and syllabus checklists**: OS, Computer Network, Theory of Computation, and Artificial Intelligence; track notes and PYQs separately and add custom topics.
+- **Editable subject syllabi**: Track notes and PYQs separately, add custom topics, and remove unwanted or incorrect topics from the **Add Custom Topic** tab.
 - **Editable exam and semester-end dates**: Change dates in the sidebar or select a calendar day and assign an exam. Date changes save automatically.
 - **Clickable monthly study calendar**: Navigate months, select a day, and add, complete, or remove revision tasks.
 - **Resource library per subject**: Add YouTube video links and upload PYQ folders or individual PDF, Office, image, text, and ZIP files.

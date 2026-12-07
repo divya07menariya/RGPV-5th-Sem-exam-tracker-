@@ -280,6 +280,12 @@ def load_data():
         if "id" not in task:
             task["id"] = uuid.uuid4().hex
             changed = True
+    for subject in data["syllabus"].values():
+        for topics in subject["units"].values():
+            for topic in topics:
+                if "id" not in topic:
+                    topic["id"] = uuid.uuid4().hex
+                    changed = True
     if changed:
         save_data(data)
     return data
@@ -413,14 +419,14 @@ for i, (subj, s_info) in enumerate(data["syllabus"].items()):
 
         for unit, topics in s_info["units"].items():
             with st.expander(f"📖 {unit}", expanded=True):
-                for j, topic_obj in enumerate(topics):
+                for topic_obj in topics:
                     c1, c2, c3 = st.columns([0.64, 0.18, 0.18])
                     c1.write(f"**{topic_obj['topic']}**")
-                    done_val = c2.checkbox("Notes Done", value=topic_obj["done"], key=f"{subj}_{unit}_{j}_done")
-                    pyq_val = c3.checkbox("PYQ Solved", value=topic_obj["pyq"], key=f"{subj}_{unit}_{j}_pyq")
+                    done_val = c2.checkbox("Notes Done", value=topic_obj["done"], key=f"topic_{topic_obj['id']}_done")
+                    pyq_val = c3.checkbox("PYQ Solved", value=topic_obj["pyq"], key=f"topic_{topic_obj['id']}_pyq")
                     if done_val != topic_obj["done"] or pyq_val != topic_obj["pyq"]:
-                        data["syllabus"][subj]["units"][unit][j]["done"] = done_val
-                        data["syllabus"][subj]["units"][unit][j]["pyq"] = pyq_val
+                        topic_obj["done"] = done_val
+                        topic_obj["pyq"] = pyq_val
                         save_data(data)
 
 with tabs[len(subjects)]:
@@ -696,6 +702,7 @@ with tabs[-1]:
     custom_topic = st.text_input("Topic Name")
     if st.button("Add Topic") and custom_topic.strip():
         data["syllabus"][sel_subj]["units"][sel_unit].append({
+            "id": uuid.uuid4().hex,
             "topic": custom_topic.strip(),
             "done": False,
             "pyq": False
@@ -703,3 +710,42 @@ with tabs[-1]:
         save_data(data)
         st.success(f"Added '{custom_topic}' to {sel_subj}!")
         st.rerun()
+
+    with st.expander("Remove a topic"):
+        remove_subj = st.selectbox(
+            "Select Subject",
+            list(data["syllabus"].keys()),
+            key="remove_topic_subject",
+        )
+        remove_unit = st.selectbox(
+            "Select Unit",
+            list(data["syllabus"][remove_subj]["units"].keys()),
+            key=f"remove_topic_unit_{remove_subj}",
+        )
+        remove_topics = data["syllabus"][remove_subj]["units"][remove_unit]
+        if remove_topics:
+            topic_counts = {}
+            for topic in remove_topics:
+                topic_counts[topic["topic"]] = topic_counts.get(topic["topic"], 0) + 1
+            topic_labels = {}
+            for index, topic in enumerate(remove_topics):
+                label = topic["topic"]
+                if topic_counts[label] > 1:
+                    label = f"{label} (#{index + 1})"
+                topic_labels[topic["id"]] = label
+            selected_topic_id = st.selectbox(
+                "Select Topic",
+                list(topic_labels),
+                format_func=lambda topic_id: topic_labels[topic_id],
+                key=f"remove_topic_{remove_subj}_{remove_unit}",
+            )
+            if st.button("Remove Topic", key="remove_selected_topic"):
+                topic_index = next(
+                    index for index, topic in enumerate(remove_topics)
+                    if topic["id"] == selected_topic_id
+                )
+                remove_topics.pop(topic_index)
+                save_data(data)
+                st.rerun()
+        else:
+            st.info("There are no topics in this unit to remove.")
